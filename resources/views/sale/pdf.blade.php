@@ -164,11 +164,21 @@
                     {{ \Carbon\Carbon::parse($sale->sale_date)->format('d/m/Y H:i') }}
                 </td>
             </tr>
-
             <tr>
                 <td>
                     <span class="label">Vendedor:</span>
                     {{ $sale->user->name ?? 'No disponible' }}
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    @if ($sale->status === 'active')
+                        <span class="label">Estado:</span>
+                        Activa
+                    @else
+                        <span class="label">Estado:</span>
+                        Anulada
+                    @endif
                 </td>
             </tr>
         </table>

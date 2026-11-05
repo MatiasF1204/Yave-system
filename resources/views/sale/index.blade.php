@@ -273,13 +273,15 @@
                                             <i class="fas fa-eye me-1"></i>
                                             Ver
                                         </a>
-                                        <button type="button" class="btn btn-sm btn-cancel-sale"
-                                            data-url="{{ route('sales.cancel', $sale) }}"
-                                            data-sale-number="{{ $sale->sale_id }}"
-                                            data-sale-total="{{ number_format((float) $sale->total, 2, ',', '.') }}">
-                                            <i class="fas fa-ban me-1"></i>
-                                            Anular
-                                        </button>
+                                        @if ($sale->status === 'active')
+                                            <button type="button" class="btn btn-sm btn-cancel-sale"
+                                                data-url="{{ route('sales.cancel', $sale) }}"
+                                                data-sale-number="{{ $sale->sale_id }}"
+                                                data-sale-total="{{ number_format((float) $sale->total, 2, ',', '.') }}">
+                                                <i class="fas fa-ban me-1"></i>
+                                                Anular
+                                            </button>
+                                        @endif
                                     </div>
                                 </td>
                             </tr>

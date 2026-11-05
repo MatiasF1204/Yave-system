@@ -334,46 +334,57 @@ class SaleController extends Controller
     // Anular una venta, restablecer el stock y conservar el historial de la operación
     public function cancel(Request $request, Sale $sale)
     {
-        // Verificación adicional del rol.
+        // Verificar que el usuario autenticado sea administrador o vendedor
         abort_unless(
-            $request->user()->role->name === 'Administrador',
+            in_array($request->user()->role->name, ['Administrador', 'Vendedor']),
             403,
-            'Solo un administrador puede anular ventas.'
+            'No tenés permisos para solicitar la anulación de ventas.'
         );
 
-        // Validar que se haya ingresado la contraseña.
+        // Validar la contraseña ingresada
         $validated = $request->validate([
             'password' => ['required', 'string'],
         ]);
 
-        // Verificar la contraseña del usuario autenticado.
-        if (!Hash::check(
-            $validated['password'],
-            $request->user()->password
-        )) {
+        // Buscar un administrador cuya contraseña coincida
+        $adminAuthorized = User::whereHas('role', function ($query) {
+            $query->where('name', 'Administrador');
+        })
+            ->get()
+            ->first(function ($admin) use ($validated) {
+                return Hash::check(
+                    $validated['password'],
+                    $admin->password
+                );
+            });
+
+        // Si ningún administrador coincide, rechazar la operación
+        if (!$adminAuthorized) {
             throw ValidationException::withMessages([
-                'password' => 'La contraseña ingresada es incorrecta.',
+                'password' => 'La contraseña del administrador es incorrecta.',
             ]);
         }
 
         DB::transaction(function () use ($sale) {
-            // Bloquear la venta para evitar anulaciones simultáneas.
+
+            // Bloquear la venta para evitar anulaciones simultáneas
             $lockedSale = Sale::whereKey($sale->getKey())
                 ->lockForUpdate()
                 ->firstOrFail();
 
-            // Solo se puede anular una venta activa.
+            // Verificar que la venta esté activa
             if ($lockedSale->status !== 'active') {
                 throw ValidationException::withMessages([
                     'sale' => 'Esta venta ya está anulada o no se encuentra activa.',
                 ]);
             }
 
-            // Obtener los detalles de la venta.
+            // Obtener los detalles de la venta
             $details = $lockedSale->details()->get();
 
-            // Devolver al stock las cantidades vendidas.
+            // Devolver las cantidades al stock
             foreach ($details as $detail) {
+
                 $product = Product::whereKey($detail->product_id)
                     ->lockForUpdate()
                     ->first();
@@ -387,7 +398,7 @@ class SaleController extends Controller
                 $product->increment('stock', $detail->quantity);
             }
 
-            // Conservar la venta y marcarla como anulada.
+            // Marcar la venta como anulada
             $lockedSale->status = 'cancelled';
             $lockedSale->save();
         }, 3);

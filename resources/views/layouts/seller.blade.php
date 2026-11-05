@@ -37,10 +37,12 @@
             <h1 class="text-xl font-semibold text-gray-700">Panel de Vendedor</h1>
             <div class="d-flex align-items-center gap-3">
                 <span class="text-gray-600">¡Bienvenido/a, {{ Auth::user()->name }}!</span>
-                <form method="POST" action="{{ route('logout') }}">
+                <form id="logoutForm" method="POST" action="{{ route('logout') }}">
                     @csrf
-                    <button type="submit" class="btn btn-sm btn-outline-danger"
-                        onclick="confirmLogout()">Salir</button>
+
+                    <button type="button" class="btn btn-sm btn-outline-danger" onclick="confirmLogout()">
+                        Salir
+                    </button>
                 </form>
             </div>
         </div>

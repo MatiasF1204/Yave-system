@@ -36,7 +36,7 @@
         <div class="topbar">
             <h1 class="text-xl font-semibold text-gray-700">Panel de Administrador</h1>
             <div class="d-flex align-items-center gap-3">
-                <span class="text-gray-600">¡Bienvenido, {{ Auth::user()->name }}!</span>
+                <span class="text-gray-600">¡Bienvenido/a, {{ Auth::user()->name }}!</span>
                 <form id="logoutForm" method="POST" action="{{ route('logout') }}">
                     @csrf
                     <button type="button" class="btn btn-sm btn-outline-danger" onclick="confirmLogout()">
