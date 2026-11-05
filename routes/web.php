@@ -15,18 +15,15 @@ use Illuminate\Support\Facades\Route;
 
 
 // ======================================================
-// 1. INICIO
+// INICIO
 // ======================================================
-
 Route::get('/', function () {
     return view('welcome');
 });
 
-
 // ======================================================
-// 2. REDIRECCIÓN SEGÚN EL ROL
+// REDIRECCIÓN SEGÚN  ROL
 // ======================================================
-
 Route::get('/dashboard', function () {
 
     $user = auth()->user();
@@ -45,7 +42,7 @@ Route::get('/dashboard', function () {
 
 
 // ======================================================
-// 3. RUTAS DEL ADMINISTRADOR
+// RUTAS DEL ADMINISTRADOR
 // ======================================================
 
 Route::middleware(['auth', 'verified', 'role:Administrador'])
@@ -66,7 +63,6 @@ Route::middleware(['auth', 'verified', 'role:Administrador'])
             Route::get('/stock', [StockReportController::class, 'index'])
                 ->name('stock');
         });
-
 
         // Gestión de usuarios
         Route::get('/users', [UserController::class, 'index'])
@@ -171,7 +167,7 @@ Route::middleware(['auth', 'verified', 'role:Administrador'])
 
 
 // ======================================================
-// 4. RUTAS COMPARTIDAS: ADMINISTRADOR Y VENDEDOR
+// RUTAS COMPARTIDAS: ADMINISTRADOR Y VENDEDOR
 // ======================================================
 
 Route::middleware(['auth', 'verified', 'role:Administrador,Vendedor'])
@@ -196,11 +192,9 @@ Route::middleware(['auth', 'verified', 'role:Administrador,Vendedor'])
         Route::put('/clients/{client}', [ClientController::class, 'update'])
             ->name('clients.update');
 
-
         // CATEGORÍAS
         Route::get('/categories', [CategoryController::class, 'index'])
             ->name('categories.index');
-
 
         // PRODUCTOS
         Route::get('/products', [ProductController::class, 'index'])
@@ -209,11 +203,9 @@ Route::middleware(['auth', 'verified', 'role:Administrador,Vendedor'])
         Route::get('/products/{product}', [ProductController::class, 'show'])
             ->name('products.show');
 
-
         // MEDIOS DE PAGO
         Route::get('/payment-methods', [PaymentMethodController::class, 'index'])
             ->name('payment_methods.index');
-
 
         // INTRODUCCIÓN DE TICKET Y GESTIÓN DE VENTAS
         Route::prefix('sales')
@@ -238,14 +230,16 @@ Route::middleware(['auth', 'verified', 'role:Administrador,Vendedor'])
                     ->whereNumber('sale')
                     ->name('show');
 
+                // Descargar comprobante PDF
+                Route::get('/{sale}/pdf', 'pdf')
+                    ->whereNumber('sale')
+                    ->name('pdf');
+
                 // Solicitar anulación de una venta
-                // La autorización del administrador se valida
-                // dentro del método cancel del controlador
                 Route::put('/{sale}/cancel', 'cancel')
                     ->whereNumber('sale')
                     ->name('cancel');
             });
-
 
         // CONTROL DIARIO DE CAJA
         Route::get('/control-diario', [DailyControlController::class, 'index'])

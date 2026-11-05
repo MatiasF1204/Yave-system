@@ -7,6 +7,7 @@ use App\Models\PaymentMethod;
 use App\Models\Product;
 use App\Models\Sale;
 use App\Models\User;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
@@ -15,7 +16,6 @@ use Illuminate\Validation\ValidationException;
 class SaleController extends Controller
 {
     // Mostrar el listado de ventas
-
     public function index(Request $request)
     {
         $query = Sale::with(['client', 'user'])
@@ -125,7 +125,6 @@ class SaleController extends Controller
     }
 
     // Guardar una venta con sus productos y pagos
-
     public function store(Request $request)
     {
         $validated = $request->validate([
@@ -301,7 +300,6 @@ class SaleController extends Controller
             ->with('success', 'La venta se registró correctamente.');
     }
 
-
     // Mostrar el detalle de una venta.
     public function show(Sale $sale)
     {
@@ -313,6 +311,24 @@ class SaleController extends Controller
         ]);
 
         return view('sale.show', compact('sale'));
+    }
+
+    // Generar y descargar el comprobante PDF de una venta
+    public function pdf(Sale $sale)
+    {
+        $sale->load([
+            'client',
+            'user',
+            'details.product',
+            'payments.paymentMethod',
+        ]);
+
+        $pdf = Pdf::loadView('sale.pdf', compact('sale'))
+            ->setPaper('a4', 'portrait');
+
+        return $pdf->download(
+            'comprobante-venta-' . $sale->sale_id . '.pdf'
+        );
     }
 
     // Anular una venta, restablecer el stock y conservar el historial de la operación

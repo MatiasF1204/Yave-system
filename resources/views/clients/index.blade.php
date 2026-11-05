@@ -116,7 +116,8 @@
                         </small>
                     </div>
                 </div>
-                <span class="badge rounded-pill px-3 py-2" style="background:#142b4a;color:#fff; min-width: 13%; height:40px;">
+                <span class="badge rounded-pill px-3 py-2"
+                    style="background:#142b4a;color:#fff; min-width: 13%; height:40px;">
                     {{ $clients->total() }} cliente(s)
                 </span>
             </div>
@@ -128,9 +129,7 @@
                             <th>Nombre completo</th>
                             <th>DNI</th>
                             <th>Teléfono</th>
-                            @if (auth()->user()->role->name === 'Administrador')
-                                <th class="text-center">Acciones</th>
-                            @endif
+                            <th class="text-center">Acciones</th>
                         </tr>
                     </thead>
 
@@ -160,24 +159,23 @@
                                         <span class="text-muted">No registrado</span>
                                     @endif
                                 </td>
-                                @if (auth()->user()->role->name === 'Administrador')
-                                    <td class="text-center">
-                                        <div class="d-flex flex-wrap justify-content-center gap-2">
-                                            <a href="{{ route('clients.edit', $client->id) }}" class="btn btn-sm btn-edit">
-                                                <i class="bi bi-pencil-square me-1"></i>
-                                                Editar
-                                            </a>
-                                            {{-- Solo el admin elimina clientes --}}
-                                            @if (auth()->user()->role?->name === 'Administrador')
-                                                <button type="button" onclick="deleteClient({{ $client->id }})"
-                                                    class="btn btn-sm btn-delete">
-                                                    <i class="bi bi-trash3 me-1"></i>
-                                                    Eliminar
-                                                </button>
-                                            @endif
-                                        </div>
-                                    </td>
-                                @endif
+                                <td class="text-center">
+                                    <div class="d-flex flex-wrap justify-content-center gap-2">
+                                        <a href="{{ route('clients.edit', $client->id) }}" class="btn btn-sm btn-edit">
+                                            <i class="bi bi-pencil-square me-1"></i>
+                                            Editar
+                                        </a>
+                                        {{-- Solo el admin elimina clientes --}}
+                                        @if (auth()->user()->role?->name === 'Administrador')
+                                            <button type="button" onclick="deleteClient({{ $client->id }})"
+                                                class="btn btn-sm btn-delete">
+                                                <i class="bi bi-trash3 me-1"></i>
+                                                Eliminar
+                                            </button>
+                                        @endif
+                                    </div>
+                                </td>
+
                             </tr>
                         @empty
                             <tr>
