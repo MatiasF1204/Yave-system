@@ -128,7 +128,6 @@
              </div>
          </div>
 
-
          {{-- Productos vendidos --}}
          <div class="card sale-card mb-4">
              <div class="card-header">
@@ -204,7 +203,6 @@
              </div>
          </div>
 
-
          {{-- Medios de pago --}}
          <div class="card sale-card mb-4">
              <div class="card-header">
@@ -273,6 +271,5 @@
                  Aceptar
              </a>
          </div>
-
      </div>
  @endsection

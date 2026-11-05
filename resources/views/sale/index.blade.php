@@ -168,7 +168,6 @@
             </div>
         </div>
 
-
         {{-- Resultados --}}
         <div class="sales-card">
             <div class="section-heading d-flex flex-wrap justify-content-between align-items-center gap-2">
@@ -188,7 +187,7 @@
                     </div>
                 </div>
 
-                <span class="badge rounded-pill text-bg-primary px-3 py-2">
+                <span class="badge rounded-pill text-bg-primary px-3 py-2" style="width: 120px; height: 35px;">
                     {{ $sales->total() }} resultado(s)
                 </span>
             </div>

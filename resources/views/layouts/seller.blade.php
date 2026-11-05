@@ -39,7 +39,8 @@
                 <span class="text-gray-600">¡Bienvenido/a, {{ Auth::user()->name }}!</span>
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf
-                    <button type="submit" class="btn btn-sm btn-outline-danger">Salir</button>
+                    <button type="submit" class="btn btn-sm btn-outline-danger"
+                        onclick="confirmLogout()">Salir</button>
                 </form>
             </div>
         </div>
@@ -55,7 +56,7 @@
 
     {{-- Sweetalert --}}
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    
+
     {{-- Alerta que valida la salida de sesión --}}
     <script>
         function confirmLogout() {

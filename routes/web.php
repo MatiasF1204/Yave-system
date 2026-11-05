@@ -45,7 +45,7 @@ Route::get('/dashboard', function () {
 
 
 // ======================================================
-// 3. RUTAS EXCLUSIVAS DEL ADMINISTRADOR
+// 3. RUTAS DEL ADMINISTRADOR
 // ======================================================
 
 Route::middleware(['auth', 'verified', 'role:Administrador'])
