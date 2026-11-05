@@ -1,4 +1,4 @@
-@extends('layouts.admin')
+@extends(auth()->user()->role?->name === 'Administrador' ? 'layouts.admin' : 'layouts.seller')
 
 @section('content')
     <div class="container-fluid sales-page p-0">
@@ -273,17 +273,13 @@
                                             <i class="fas fa-eye me-1"></i>
                                             Ver
                                         </a>
-                                        {{-- Solo el admin puede anular una venta --}}
-                                        @if (auth()->user()->role->name === 'Administrador' && $sale->status === 'active')
-                                            <button type="button" class="btn btn-sm btn-cancel-sale"
-                                                data-url="{{ route('sales.cancel', $sale) }}"
-                                                data-sale-number="{{ $sale->sale_id }}"
-                                                data-sale-total="{{ number_format((float) $sale->total, 2, ',', '.') }}">
-                                                <i class="fas fa-ban me-1"></i>
-                                                Anular
-                                            </button>
-                                        @endif
-
+                                        <button type="button" class="btn btn-sm btn-cancel-sale"
+                                            data-url="{{ route('sales.cancel', $sale) }}"
+                                            data-sale-number="{{ $sale->sale_id }}"
+                                            data-sale-total="{{ number_format((float) $sale->total, 2, ',', '.') }}">
+                                            <i class="fas fa-ban me-1"></i>
+                                            Anular
+                                        </button>
                                     </div>
                                 </td>
                             </tr>

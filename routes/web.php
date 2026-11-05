@@ -253,5 +253,4 @@ Route::middleware(['auth', 'verified', 'role:Administrador,Vendedor'])
 
     });
 
-
 require __DIR__ . '/auth.php';

@@ -1,8 +1,11 @@
- @extends('layouts.admin')
+@extends(
+    auth()->user()->role?->name === 'Administrador'
+        ? 'layouts.admin'
+        : 'layouts.seller'
+)
 
  @section('content')
      <div class="container-fluid sale-detail">
-
          {{-- Mensaje de confirmación --}}
          @if (session('success'))
              <div class="alert alert-success alert-dismissible fade show d-flex align-items-center gap-2 mb-4 shadow-sm"
