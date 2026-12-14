@@ -80,7 +80,7 @@
                         {{-- Descripción --}}
                         <div class="product-edit-field product-edit-full">
                             <label for="description" class="product-edit-label">
-                                Descripción
+                                Descripción (opcional)
                             </label>
 
                             <textarea name="description" id="description"

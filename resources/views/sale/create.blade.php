@@ -1,8 +1,4 @@
-@extends(
-    auth()->user()->role?->name === 'Administrador'
-        ? 'layouts.admin'
-        : 'layouts.seller'
-)
+@extends(auth()->user()->role?->name === 'Administrador' ? 'layouts.admin' : 'layouts.seller')
 
 @section('content')
 
@@ -48,7 +44,7 @@
                         {{-- BUSCAR CLIENTE --}}
                         <div>
                             <label for="client-dni" class="mb-2 block text-base font-bold text-slate-800">
-                                Buscar cliente por DNI 
+                                Buscar cliente por DNI
                             </label>
 
                             <div class="flex">
@@ -443,8 +439,26 @@
                 quantity.step = '1';
                 quantity.required = true;
                 quantity.value = initial.quantity || 1;
+
+                // Evitar el ingreso de números negativos y decimales
+                quantity.addEventListener('keydown', function(event) {
+                    if (['-', '+', 'e', 'E', '.'].includes(event.key)) {
+                        event.preventDefault();
+                    }
+                });
+
+                // Mantener la cantidad dentro de los valores permitidos
+                quantity.addEventListener('input', function() {
+                    if (this.value !== '') {
+                        this.value = this.value.replace(/[^0-9]/g, '');
+                    }
+
+                    updateProducts();
+                });
+
                 quantity.className =
                     'quantity-input w-24 rounded-lg border border-slate-300 px-3 py-2.5 text-sm outline-none focus:border-blue-700 focus:ring-2 focus:ring-blue-200';
+
                 quantityCell.appendChild(quantity);
 
                 const priceCell = document.createElement('td');
@@ -557,8 +571,6 @@
 
                 window.addEventListener('scroll', positionDropdown, true);
                 window.addEventListener('resize', positionDropdown);
-
-                quantity.addEventListener('input', updateProducts);
 
                 remove.addEventListener('click', function() {
                     dropdown.remove();

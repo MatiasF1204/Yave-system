@@ -136,7 +136,6 @@
 
             {{-- Gráfico comparativo --}}
             <div class="sales-comparison-wrapper">
-
                 <div class="sales-comparison-chart">
                     @foreach ($salesChart as $index => $day)
                         @php
@@ -146,7 +145,7 @@
                         @endphp
 
                         <div class="sales-comparison-column" tabindex="0" role="button"
-                            aria-label="Consultar información del día {{ $day['date'] }}" data-date="{{ $day['date'] }}"
+                            aria-label="Consultar información del día {{ $day['date'] }}" data-date="{{ \Carbon\Carbon::parse($day['date'])->format('d/m/Y') }}"
                             data-sales="{{ number_format($day['amount'], 2, ',', '.') }}"
                             data-profit="{{ number_format($day['profit'], 2, ',', '.') }}"
                             data-quantity="{{ $day['quantity'] }}">
